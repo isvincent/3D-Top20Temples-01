@@ -5,7 +5,7 @@
 線上版：
 
 - GitHub Pages：<https://isvincent.github.io/3D-Top20Temples-01/>
-- Cloudflare：<https://3d-top20temples-01.vincent-teacher.workers.dev/>
+- Cloudflare：<https://3d-top20temples-01.isvt.workers.dev/>
 
 首頁是 `index.html`。純靜態網站，不需安裝套件，也不需編譯。
 
