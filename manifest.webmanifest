@@ -1,0 +1,24 @@
+{
+  "name": "臺灣二十大廟宇 3D 導覽",
+  "short_name": "臺灣廟宇3D",
+  "description": "走進二十座臺灣廟宇的立體場景，聽語音導覽、與人物交談、擲筊求籤。",
+  "lang": "zh-Hant-TW",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7e6de",
+  "theme_color": "#f5e4dc",
+  "categories": ["education", "travel", "culture"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "艋舺龍山寺", "url": "./#longshan" },
+    { "name": "大甲鎮瀾宮", "url": "./#dajia" },
+    { "name": "東港東隆宮", "url": "./#donglong" }
+  ]
+}

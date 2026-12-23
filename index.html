@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>臺灣二十大廟宇 3D 導覽</title>
+<meta name="description" content="用瀏覽器走進臺灣二十座廟宇：可旋轉的 3D 場景、語音導覽、人物對話、擲筊求籤與儀表板。">
+<meta name="theme-color" content="#f5e4dc">
+<meta property="og:title" content="臺灣二十大廟宇 3D 導覽">
+<meta property="og:description" content="從艋舺龍山寺到東港東隆宮，二十座廟宇的立體場景與語音導覽。">
+<meta property="og:image" content="icons/icon-512.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="臺灣廟宇3D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="assets/temple-kai.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="vendor/maplibre-gl.css" media="print" onload="this.media='all'">
+</head>
+<body class="home loading">
+<canvas id="gl" aria-label="3D 場景，可拖曳旋轉、滾輪或雙指縮放" tabindex="0"></canvas>
+<svg id="leads" aria-hidden="true"></svg>
+<div id="tags"></div>
+
+<header id="top">
+  <button id="back" class="b" aria-label="回到全島"><svg><use href="#i-back"/></svg><span>全島</span></button>
+  <h1 id="ttl"><b>臺灣二十大廟宇</b><small>立體導覽</small></h1>
+  <nav id="tools" aria-label="工具">
+    <button id="t-snd" class="b" aria-pressed="false"><svg><use href="#i-snd"/></svg><span>聲音</span></button>
+    <button id="t-map" class="b"><svg><use href="#i-map"/></svg><span>實景地圖</span></button>
+    <button id="t-set" class="b"><svg><use href="#i-set"/></svg><span>設定</span></button>
+    <button id="t-help" class="b"><svg><use href="#i-help"/></svg><span>說明</span></button>
+  </nav>
+</header>
+
+<section id="homep" class="paper" aria-label="廟宇清單">
+  <button class="grab" id="hgrab" aria-label="展開或收合清單"></button>
+  <p class="lead">選一座廟走進去。<br>每座都有七幕語音導覽、可對話的人物與能動手操作的物件。</p>
+  <div class="row"><button id="tour" class="pri">連續導覽二十座</button><button id="rand">隨機一座</button></div>
+  <div class="flt" id="flt" role="group" aria-label="依地區篩選"></div>
+  <ol id="list"></ol>
+  <p class="note">臺灣沒有官方認定的「二十大廟宇」名單，編號依來源文件排列，不代表名次。</p>
+</section>
+
+<section id="scene" hidden>
+  <div id="side" role="toolbar" aria-label="鏡頭">
+    <button id="s-home" title="回到全景 (H)"><svg><use href="#i-home"/></svg><span>全景</span></button>
+    <button id="s-in" title="放大 (+)"><svg><use href="#i-plus"/></svg><span>放大</span></button>
+    <button id="s-out" title="縮小 (−)"><svg><use href="#i-minus"/></svg><span>縮小</span></button>
+    <button id="s-top" title="俯瞰 (T)"><svg><use href="#i-bird"/></svg><span>俯瞰</span></button>
+    <button id="s-tag" title="名牌 (L)" aria-pressed="true"><svg><use href="#i-tag"/></svg><span>名牌</span></button>
+    <button id="s-reset" title="物件歸位 (R)"><svg><use href="#i-reset"/></svg><span>歸位</span></button>
+  </div>
+  <aside id="panel" class="paper">
+    <button class="grab" id="pgrab" aria-label="收合面板"></button>
+    <div class="tabs" role="tablist"><button data-t="act" role="tab" aria-selected="true">操作</button><button data-t="dial" role="tab">儀表</button><button data-t="ppl" role="tab">人物</button><button data-t="book" role="tab">廟誌</button></div>
+    <div id="p-act" class="pane"></div><div id="p-dial" class="pane" hidden></div><div id="p-ppl" class="pane" hidden></div><div id="p-book" class="pane" hidden></div>
+  </aside>
+  <button id="open" class="b"><svg><use href="#i-panel"/></svg><span>面板</span></button>
+  <div id="say" role="status" aria-live="polite" hidden><b></b><p></p><button aria-label="關閉">×</button></div>
+  <footer id="guide" class="paper">
+    <div class="gh"><button id="g-play" class="pri" aria-label="播放語音導覽"><svg><use href="#i-play"/></svg></button><div class="gt"><strong id="g-t"></strong><small id="g-s"></small></div><button id="g-prev" aria-label="上一幕"><svg><use href="#i-prev"/></svg></button><button id="g-next" aria-label="下一幕"><svg><use href="#i-next"/></svg></button><button id="g-more" aria-label="展開導覽詞" aria-expanded="true"><svg><use href="#i-text"/></svg></button></div>
+    <p id="g-txt" tabindex="0"></p>
+    <ol id="g-ch"></ol>
+  </footer>
+</section>
+
+<div id="veil"><div><i></i><b>臺灣二十大廟宇</b><span>正在鋪瓦、點燈……</span></div></div>
+<dialog id="dlg"><div class="dh"><h2></h2><button class="x" aria-label="關閉">×</button></div><div class="db"></div></dialog>
+<dialog id="mapd"><div class="dh"><h2>實景地圖</h2><button class="x" aria-label="關閉">×</button></div><div id="map"></div><div class="mf"><span id="mapn">衛星影像需要網路連線。點選標記可走進該廟的 3D 場景。</span><button id="mapall">看全島</button></div></dialog>
+<div id="toast" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.5 7"/></symbol><symbol id="i-snd" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11zM12 12.4a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8z"/></symbol><symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 9.2V4.8M9 19.2v-4.4"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.2 2.8c-.9.4-1.2 1-1.2 2.2M12 17.6v.1M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M2.5 9.5C6 9 9.500 7.500 12 5c2.500 2.500 6 4 9.500 4.500M5.500 10v9h13v-9M10 19v-5h4v5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-bird" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M9 9h6v6H9z"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M5 5h14v9h-5.500L12 17l-1.500-3H5zM8.500 9.500h7"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.200-5.100L5 9M5 4.500V9h4.500"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.500v13M16 5.500v13" stroke-width="3.600"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="M17 6l-8 6 8 6zM6.500 6v12"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M7 6l8 6-8 6zM17.500 6v12"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h8"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</defs></svg>
+<noscript>這個網站需要 JavaScript 與 WebGL 才能顯示 3D 場景。</noscript>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/Tone.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

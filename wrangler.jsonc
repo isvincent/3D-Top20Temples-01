@@ -1,0 +1,7 @@
+{
+  // Cloudflare Workers 靜態網站設定。部署指令：npx wrangler deploy
+  "name": "3d-top20temples-01",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "." }
+}
